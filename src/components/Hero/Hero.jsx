@@ -2,11 +2,8 @@ import "./Hero.css";
 import { HiLocationMarker } from "react-icons/hi";
 import CountUp from "react-countup";
 import { motion } from "framer-motion";
-import { useScrollAnimation } from "../../hooks/useScrollAnimation.jsx";
 
 const Hero = () => {
-  const { elementRef: titleRef, isVisible: isTitleVisible } = useScrollAnimation();
-  const { elementRef: imageRef, isVisible: isImageVisible } = useScrollAnimation();
 
   return (
     <section className="hero-wrapper">
@@ -16,9 +13,8 @@ const Hero = () => {
           <div className="hero-title">
             <div className="orange-circle" />
             <motion.h1
-              ref={titleRef}
               initial={{ y: "2rem", opacity: 0 }}
-              animate={isTitleVisible ? { y: 0, opacity: 1 } : { y: "2rem", opacity: 0 }}
+              animate={{ y: 0, opacity: 1 }}
               transition={{
                 duration: 2,
                 type: "ease-in",
@@ -66,18 +62,9 @@ const Hero = () => {
 
         {/* right side */}
         <div className="flexCenter hero-right">
-          <motion.div
-            ref={imageRef}
-            initial={{ x: "7rem", opacity: 0 }}
-            animate={isImageVisible ? { x: 0, opacity: 1 } : { x: "7rem", opacity: 0 }}
-            transition={{
-              duration: 2,
-              type: "ease-in",
-            }}
-            className="image-container"
-          >
+          <div className="image-container">
             <img src="./internet3.jpg" alt="houses" />
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

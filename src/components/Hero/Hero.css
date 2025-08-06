@@ -165,19 +165,30 @@
 @media (max-width: 640px) {
   .hero-container {
     margin-top: 2rem;
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
   }
   .hero-title > h1 {
     font-size: 2.5rem;
     line-height: 3rem;
+    text-align: center;
+  }
+  .hero-left {
+    gap: 2rem;
+    position: relative;
+    top: 0;
+    align-items: center;
+    text-align: center;
   }
   .image-container {
     width: 95%;
     height: 25rem;
+    order: -1; /* Move image to top on mobile */
   }
   .stats {
     justify-content: center;
     gap: 1.5rem;
-    font-weight: wrap;
     flex-wrap: wrap;
   }
   .stat > :nth-child(1) {
@@ -186,9 +197,10 @@
   .stat > :nth-child(2) {
     font-size: 0.8rem;
   }
-  .hero-left {
-    gap: 3rem;
-    position: relative;
-    top: 1rem;
+  .orange-circle {
+    height: 3rem;
+    width: 3rem;
+    right: -4%;
+    top: -8%;
   }
 }

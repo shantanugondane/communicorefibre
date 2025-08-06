@@ -62,15 +62,60 @@ const WhyChooseUs = () => {
     }
   ];
 
+  // Mobile-optimized animation variants
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.6,
+        staggerChildren: 0.1,
+        delayChildren: 0.2
+      }
+    }
+  };
+
+  const itemVariants = {
+    hidden: { 
+      y: 20, 
+      opacity: 0 
+    },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.5,
+        ease: "easeOut"
+      }
+    }
+  };
+
+  const headerVariants = {
+    hidden: { 
+      y: 30, 
+      opacity: 0 
+    },
+    visible: {
+      y: 0,
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        ease: "easeOut"
+      }
+    }
+  };
+
   return (
     <section id="why-choose-us" className="why-choose-wrapper">
       <div className="paddings innerWidth why-choose-container">
         <motion.div
-          initial={{ y: "2rem", opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{
-            duration: 2,
-            type: "ease-in",
+          variants={headerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ 
+            once: true, 
+            amount: 0.3,
+            margin: "-100px"
           }}
           className="why-choose-header"
         >
@@ -83,29 +128,28 @@ const WhyChooseUs = () => {
         </motion.div>
 
         <motion.div
-          initial={{ y: "2rem", opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          transition={{
-            duration: 2,
-            type: "ease-in",
-            delay: 0.2,
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ 
+            once: true, 
+            amount: 0.1,
+            margin: "-50px"
           }}
           className="reasons-grid"
         >
           {reasons.map((reason, index) => (
             <motion.div
               key={index}
-              initial={{ y: "2rem", opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              transition={{
-                duration: 0.8,
-                type: "ease-in",
-                delay: index * 0.1,
-              }}
+              variants={itemVariants}
               whileHover={{ 
-                y: -10,
+                y: -5,
                 scale: 1.02,
-                transition: { duration: 0.3 }
+                transition: { duration: 0.2 }
+              }}
+              whileTap={{ 
+                scale: 0.98,
+                transition: { duration: 0.1 }
               }}
               className="reason-card"
             >

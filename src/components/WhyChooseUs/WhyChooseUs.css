@@ -3,6 +3,9 @@
   background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
   position: relative;
   overflow: hidden;
+  /* Optimize for mobile animations */
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 .why-choose-wrapper::before {
@@ -75,6 +78,10 @@
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   position: relative;
   overflow: hidden;
+  /* Optimize for mobile animations */
+  will-change: transform;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .reason-card::before {
@@ -112,6 +119,10 @@
   flex-shrink: 0;
   transition: all 0.3s ease;
   box-shadow: 0 8px 25px rgba(64, 102, 255, 0.3);
+  /* Optimize for mobile animations */
+  will-change: transform;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
 }
 
 .reason-card:hover .reason-icon {
@@ -167,6 +178,8 @@
   .reason-card {
     padding: 1.5rem;
     gap: 1rem;
+    /* Reduce backdrop-filter on mobile for better performance */
+    backdrop-filter: blur(10px);
   }
   
   .reason-icon {
@@ -191,11 +204,44 @@
   
   .reason-card {
     padding: 1rem;
+    /* Further reduce backdrop-filter for better mobile performance */
+    backdrop-filter: blur(5px);
   }
   
   .reason-icon {
     width: 45px;
     height: 45px;
     font-size: 1.3rem;
+  }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 480px) {
+  .reason-card {
+    /* Disable backdrop-filter on very small screens for maximum performance */
+    backdrop-filter: none;
+    background: rgba(255, 255, 255, 0.95);
+  }
+  
+  .reason-card:hover {
+    background: rgba(255, 255, 255, 1);
+  }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+  .reason-card,
+  .reason-icon,
+  .why-choose-wrapper {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .reason-card:hover {
+    transform: none !important;
+  }
+  
+  .reason-card:hover .reason-icon {
+    transform: none !important;
   }
 } 

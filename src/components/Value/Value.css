@@ -1,0 +1,194 @@
+.v-wrapper {
+  padding: 2rem 0;
+  background: white;
+}
+
+.v-container {
+  gap: 2rem;
+}
+
+.v-left {
+  flex: 1;
+}
+
+.v-left .image-container {
+  width: 30rem;
+  height: 35rem;
+  overflow: hidden;
+  border-radius: 20px;
+  border: 2px solid rgba(64, 102, 255, 0.1);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.v-left .image-container:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+}
+
+.v-left .image-container > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.v-left .image-container:hover > img {
+  transform: scale(1.05);
+}
+
+.v-right {
+  flex: 1;
+  gap: 2rem;
+}
+
+.v-right .orangeText {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--blue);
+}
+
+.v-right .primaryText {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary);
+}
+
+.v-right .secondaryText {
+  font-size: 0.9rem;
+  color: rgb(140 139 139);
+  line-height: 1.6;
+}
+
+.accordion {
+  border: none;
+  background: transparent;
+}
+
+.accordionItem {
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(64, 102, 255, 0.1);
+  border-radius: 15px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.accordionItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.accordionItem.expanded {
+  background: linear-gradient(135deg, rgba(64, 102, 255, 0.05) 0%, rgba(41, 73, 198, 0.05) 100%);
+  border-color: rgba(64, 102, 255, 0.2);
+  box-shadow: 0 8px 25px rgba(64, 102, 255, 0.1);
+}
+
+.accordionButton {
+  background: transparent;
+  border: none;
+  padding: 1.5rem;
+  width: 100%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.accordionButton:hover {
+  background: rgba(64, 102, 255, 0.05);
+}
+
+.accordionButton .icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4066ff 0%, #2949c6 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.accordionItem.expanded .accordionButton .icon {
+  transform: rotate(180deg);
+  background: linear-gradient(135deg, #2949c6 0%, #1f3e72 100%);
+}
+
+.accordionButton .primaryText {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary);
+  flex: 1;
+  text-align: left;
+}
+
+.accordionButton .icon:last-child {
+  background: transparent;
+  color: var(--blue);
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.accordionItem.expanded .accordionButton .icon:last-child {
+  transform: rotate(180deg);
+}
+
+.accordionItemPanel {
+  padding: 0 1.5rem 1.5rem;
+}
+
+.accordionItemPanel .secondaryText {
+  color: rgb(140 139 139);
+  line-height: 1.6;
+  font-size: 0.9rem;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .v-container {
+    flex-direction: column;
+  }
+  
+  .v-left .image-container {
+    width: 100%;
+    height: 25rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .v-right .primaryText {
+    font-size: 1.5rem;
+  }
+  
+  .v-right .orangeText {
+    font-size: 1.2rem;
+  }
+  
+  .v-left .image-container {
+    height: 20rem;
+  }
+  
+  .accordionButton {
+    padding: 1rem;
+  }
+  
+  .accordionButton .primaryText {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .v-wrapper {
+    padding: 1rem 0;
+  }
+  
+  .v-left .image-container {
+    height: 15rem;
+  }
+}

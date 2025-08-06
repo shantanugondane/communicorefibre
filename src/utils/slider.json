@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Om Atak",
+    "post": "Chief Executive Officer",
+    "detail": "Description",
+    "image": "./e2.png"
+  },
+  {
+    "name": "employee 1",
+    "post": "Post",
+    "detail": "Description",
+    "image": "./e2.png"
+  },
+  {
+    "name": "employee 2",
+    "post": "Post",
+    "detail": "Description",
+    "image": "./e2.png"
+  },
+  {
+    "name": "employee 3",
+    "post": "Post",
+    "detail": "Description",
+    "image": "./e2.png"
+  },
+  {
+    "name": "employee 4",
+    "post": "Post",
+    "detail": "Description",
+    "image": "./e2.png"
+  },
+  {
+    "name": "employee 5",
+    "post": "Post",
+    "detail": "Description",
+    "image": "./e2.png"
+  }
+]

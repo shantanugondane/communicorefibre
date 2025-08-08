@@ -46,7 +46,7 @@ const Partners = () => {
   ];
 
   return (
-    <section className="partners-wrapper">
+    <section id="partners" className="partners-wrapper">
       <div className="paddings innerWidth partners-container">
         <div className="partners-header">
           <h2>Our Key Partners</h2>

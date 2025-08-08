@@ -54,12 +54,12 @@ const Header = () => {
                   <span>Leadership Team</span>
                   <IoArrowForward />
                 </a>
-                <a href="#value" onClick={handleMenuClick}>
-                  <span>Our Value</span>
+                <a href="#network-footprint" onClick={handleMenuClick}>
+                  <span>Our Areas of Expertise</span>
                   <IoArrowForward />
                 </a>
-                <a href="#residencies" onClick={handleMenuClick}>
-                  <span>Our Team</span>
+                <a href="#partners" onClick={handleMenuClick}>
+                  <span>Our Partners</span>
                   <IoArrowForward />
                 </a>
                 <a href="#contact-us" onClick={handleMenuClick}>
